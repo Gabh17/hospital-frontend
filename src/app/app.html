@@ -1,0 +1,29 @@
+<mat-toolbar class="toolbar">
+  <button matIconButton (click)="menuAbierto.set(!menuAbierto())" aria-label="Abrir o cerrar menú">
+    <mat-icon>menu</mat-icon>
+  </button>
+  <mat-icon class="logo">local_hospital</mat-icon>
+  <span class="titulo">{{ title() }}</span>
+  <span class="subtitulo">Sistema de gestión</span>
+</mat-toolbar>
+
+<mat-sidenav-container class="contenedor">
+  <mat-sidenav mode="side" [opened]="menuAbierto()" class="sidenav">
+    <mat-nav-list>
+      @for (item of menu; track item.ruta) {
+        <a mat-list-item
+          [routerLink]="item.ruta"
+          routerLinkActive
+          #rla="routerLinkActive"
+          [activated]="rla.isActive">
+          <mat-icon matListItemIcon>{{ item.icono }}</mat-icon>
+          <span matListItemTitle>{{ item.texto }}</span>
+        </a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+|
+  <mat-sidenav-content>
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

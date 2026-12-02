@@ -1,0 +1,81 @@
+.encabezado {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 24px 0;
+  --color-icono: var(--mat-sys-primary);
+  --fondo-icono: var(--mat-sys-primary-container);
+}
+
+.encabezado.peligro {
+  --color-icono: var(--mat-sys-error);
+  --fondo-icono: var(--mat-sys-error-container);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--fondo-icono);
+  color: var(--color-icono);
+}
+
+.encabezado h2 {
+  padding-left: 12px;
+  margin: 0;
+}
+
+.mensaje {
+  margin: 0 0 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.detalle {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--mat-sys-surface-container);
+}
+
+.detalle dt {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-large);
+}
+
+.detalle dd {
+  margin: 0;
+  color: var(--mat-sys-on-surface);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+mat-dialog-actions {
+  padding: 8px 24px 20px;
+}
+
+mat-dialog-actions button mat-spinner {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+  --mat-progress-spinner-active-indicator-color: currentColor;
+}
+
+.btn-peligro {
+  --mat-button-filled-container-color: var(--mat-sys-error);
+  --mat-button-filled-label-text-color: var(--mat-sys-on-error);
+}

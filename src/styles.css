@@ -1,0 +1,168 @@
+/* Estilos globales compartidos por las pantallas de Doctores, Pacientes y Citas */
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font: var(--mat-sys-headline-small);
+  color: var(--mat-sys-on-surface);
+}
+
+.page-header p {
+  margin: 4px 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.contador {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font: var(--mat-sys-label-large);
+  white-space: nowrap;
+}
+
+/* Formulario a la izquierda, tabla a la derecha */
+.layout {
+  display: grid;
+  /* minmax(0, 1fr) evita que la tabla empuje la página hacia los lados */
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Con el menú lateral abierto (220px) ya no caben las dos columnas */
+@media (max-width: 1240px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layout mat-card {
+  border-radius: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 12px;
+  padding-top: 8px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.form-grid mat-form-field {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Tabla */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: 100%;
+  background: transparent;
+}
+
+.table-wrap .mat-mdc-header-cell,
+.table-wrap .mat-mdc-cell {
+  padding: 8px 10px;
+}
+
+.table-wrap .mat-mdc-cell {
+  white-space: nowrap;
+}
+
+.celda-principal {
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+}
+
+.celda-secundaria {
+  font-size: 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.col-acciones {
+  width: 64px;
+  text-align: right !important;
+}
+
+.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 16px;
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+}
+
+.vacio mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.5;
+}
+
+/* Piezas comunes de las tarjetas y tablas */
+.avatar {
+  font-size: 24px;
+  line-height: 40px;
+  text-align: center;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+  font: var(--mat-sys-label-medium);
+  white-space: nowrap;
+}
+
+.btn-borrar {
+  color: var(--mat-sys-error);
+}
+
+/* Snackbars */
+.snack-ok {
+  --mat-snack-bar-container-color: #1b5e20;
+  --mat-snack-bar-supporting-text-color: #fff;
+}
+
+.snack-error {
+  --mat-snack-bar-container-color: #b3261e;
+  --mat-snack-bar-supporting-text-color: #fff;
+}
